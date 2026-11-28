@@ -213,7 +213,7 @@ namespace Core.Graphics
                 {
                     cameraData.antialiasing = antialiasingMode;
                     cameraData.antialiasingQuality = AntialiasingQuality.High;
-                    cameraData.stopNaN = true;
+                    cameraData.stopNaN = false;
                     cameraData.dithering = true;
                     cameraData.renderPostProcessing = true;
                 }
