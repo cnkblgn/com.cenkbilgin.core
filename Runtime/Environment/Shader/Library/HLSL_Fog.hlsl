@@ -109,7 +109,7 @@ float GetFogFactor(float3 _worldPosition, float3 _worldNormal, float3 _cameraPos
     
     float factor = density.value;
 
-    float noiseSurfaceFade = smoothstep(0.2, 0.6, abs(_worldNormal.y));
+    float noiseSurfaceFade = smoothstep(_FOG_NOISE_SLOPE_START, _FOG_NOISE_SLOPE_END, abs(_worldNormal.y));
     float noiseDistanceFade = lerp(1.0, 1 - saturate(density.distance / settings.distanceStart), _noiseFade);
     float noiseFog = GetFogNoise(_worldPosition, _noiseTex, _noiseScale, _noiseTime) * _noiseOpacity;
     float noiseMod = (noiseFog * 2.0 - 1.0);

@@ -40,6 +40,8 @@ namespace Core.Environment
         private static readonly int fogNoiseOpacityID = Shader.PropertyToID("_FOG_NOISE_OPACITY");
         private static readonly int fogNoiseFadeID = Shader.PropertyToID("_FOG_NOISE_FADE");
         private static readonly int fogNoiseScaleID = Shader.PropertyToID("_FOG_NOISE_SCALE");
+        private static readonly int fogNoiseSlopeStartID = Shader.PropertyToID("_FOG_NOISE_SLOPE_START");
+        private static readonly int fogNoiseSlopeEndID = Shader.PropertyToID("_FOG_NOISE_SLOPE_END");
         private static readonly int fogBlurStrengthID = Shader.PropertyToID("_FOG_BLUR_STRENGTH");
         private static readonly int fogBlurDirectionID = Shader.PropertyToID("_FOG_BLUR_DIRECTION");
         private static readonly int fogBlurRadiusID = Shader.PropertyToID("_FOG_BLUR_RADIUS");
@@ -161,10 +163,12 @@ namespace Core.Environment
         }
         private void ApplyAmbient(Environment environment)
         {
+            float strength = environment.AmbientStrength.value;
+
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = environment.AmbientSkyColor.value;
-            RenderSettings.ambientEquatorColor = environment.AmbientEquatorColor.value;
-            RenderSettings.ambientGroundColor = environment.AmbientGroundColor.value;
+            RenderSettings.ambientSkyColor = environment.AmbientSkyColor.value * strength;
+            RenderSettings.ambientEquatorColor = environment.AmbientEquatorColor.value * strength;
+            RenderSettings.ambientGroundColor = environment.AmbientGroundColor.value * strength;
         }
         private void ApplySky(Environment environment)
         {
@@ -228,6 +232,8 @@ namespace Core.Environment
             Shader.SetGlobalFloat(fogNoiseOpacityID, environment.FogNoiseOpacity.value);
             Shader.SetGlobalFloat(fogNoiseFadeID, environment.FogNoiseFade.value);
             Shader.SetGlobalFloat(fogNoiseScaleID, environment.FogNoiseScale.value);
+            Shader.SetGlobalFloat(fogNoiseSlopeStartID, environment.FogNoiseSlope.value.x);
+            Shader.SetGlobalFloat(fogNoiseSlopeEndID, environment.FogNoiseSlope.value.y);
             fogBlurMaterial.SetFloat(fogBlurStrengthID, environment.FogBlurStrength.value);
             fogBlurMaterial.SetFloat(fogBlurRadiusID, environment.FogBlurRadius.value);
         }

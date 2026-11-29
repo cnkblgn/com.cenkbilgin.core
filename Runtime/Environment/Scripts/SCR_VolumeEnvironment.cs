@@ -14,6 +14,7 @@ namespace Core.Environment
         public EnumParameter<EnvironmentLightCount> EnvironmentLights = new(EnvironmentLightCount._4);
 
         [Header("Ambient")]
+        public ClampedFloatParameter AmbientStrength = new(1, 0, 2);
         public ColorParameter AmbientSkyColor = new(Color.aliceBlue, true, false, true);
         public ColorParameter AmbientEquatorColor = new(Color.whiteSmoke, true, false, true);
         public ColorParameter AmbientGroundColor = new(Color.gray, true, false, true);
@@ -85,6 +86,7 @@ namespace Core.Environment
         public ClampedFloatParameter FogNoiseFade = new(1.0f, 0, 1);
         public ClampedFloatParameter FogNoiseSpeed = new(0.20f, 0, 1);
         public ClampedFloatParameter FogNoiseScale = new(0.25f, 0, 1);
+        public FloatRangeParameter FogNoiseSlope = new(new(0.2f, 0.65f), 0, 1);
         public TextureParameter FogRampTexture = new(default);
         public ClampedFloatParameter FogRampOpacity = new(0f, 0, 1);
         public ClampedFloatParameter FogRampScale = new(0.5f, 0, 1);

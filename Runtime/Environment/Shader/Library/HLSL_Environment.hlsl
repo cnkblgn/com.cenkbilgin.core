@@ -61,6 +61,8 @@ uniform sampler2D _FOG_NOISE_TEX;
 uniform float _FOG_NOISE_OPACITY = 1;
 uniform float _FOG_NOISE_FADE = 1;
 uniform float _FOG_NOISE_SCALE = 0.05;
+uniform float _FOG_NOISE_SLOPE_START = 0.2;
+uniform float _FOG_NOISE_SLOPE_END = 0.65;
 uniform sampler2D _FOG_RAMP_TEX;
 uniform float _FOG_RAMP_OPACITY;
 uniform float _FOG_RAMP_SCALE;
