@@ -97,7 +97,6 @@ namespace Core
                 colliders[i].isTrigger = true;
             }
         }
-        public IReadOnlyList<BoxCollider> GetColliders() => colliders;
 #endif
     }
 }

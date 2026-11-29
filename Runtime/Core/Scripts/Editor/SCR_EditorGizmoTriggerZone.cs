@@ -61,7 +61,7 @@ namespace Core.Editor
             bool selected = (gizmoType & GizmoType.Selected) != 0;
             Material material = selected ? SelectedMaterial : DefaultMaterial;
 
-            IReadOnlyList<BoxCollider> colliders = zone.GetColliders();
+            BoxCollider[] colliders = zone.GetComponents<BoxCollider>();
 
             Handles.color = selected ? Color.red : Color.yellow;
 
