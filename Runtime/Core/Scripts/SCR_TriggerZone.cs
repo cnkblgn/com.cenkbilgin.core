@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -20,26 +21,36 @@ namespace Core
         [SerializeField] private UnityEvent onEnter = null;
         [SerializeField] private UnityEvent onExit = null;
 
-        private BoxCollider thisCollider = null;
+        private BoxCollider[] colliders;
         private bool isVisited = false;
 
         private void Awake()
         {
-            thisCollider = GetComponent<BoxCollider>();
-            thisCollider.isTrigger = true;
-            thisCollider.includeLayers = collisionMask;
-            thisCollider.excludeLayers = ~collisionMask;
+            colliders = GetComponents<BoxCollider>();
+
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                colliders[i].isTrigger = true;
+                colliders[i].includeLayers = collisionMask;
+                colliders[i].excludeLayers = ~collisionMask;
+            }
 
             gameObject.SetLayer(LayerMask.NameToLayer("Trigger"));
         }
         private IEnumerator Start()
         {
-            thisCollider.enabled = false;
-
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                colliders[i].enabled = false;
+            }
+ 
             yield return null;
             yield return null;
 
-            thisCollider.enabled = true;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                colliders[i].enabled = true;
+            }
         }
 
         private void OnTriggerEnter(Collider other)
@@ -79,33 +90,14 @@ namespace Core
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            if (TryGetComponent(out Collider collider)) collider.isTrigger = true;
-        }
-        private void EnsureCollider()
-        {
-            if (thisCollider == null)
+            colliders = GetComponents<BoxCollider>();
+
+            for (int i = 0; i < colliders.Length; i++)
             {
-                thisCollider = GetComponent<BoxCollider>();
+                colliders[i].isTrigger = true;
             }
         }
-        public Bounds GetBounds()
-        {
-            EnsureCollider();
-
-            return thisCollider.bounds;
-        }
-        public Vector3 GetSize()
-        {
-            EnsureCollider();
-
-            return thisCollider.size;
-        }
-        public Vector3 GetCenter()
-        {
-            EnsureCollider();
-
-            return thisCollider.center;
-        }
+        public IReadOnlyList<BoxCollider> GetColliders() => colliders;
 #endif
     }
 }

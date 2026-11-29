@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -52,31 +53,29 @@ namespace Core.Editor
         [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
         private static void Draw(TriggerZone zone, GizmoType gizmoType)
         {
-            if (Event.current.type != EventType.Repaint)
+            if (Event.current.type != EventType.Repaint || Shader == null)
             {
-                return;
-            }
-
-            if (Shader == null)
-            {
-                Debug.LogWarning($"Missing shader with id: {SHADER_ID}");
                 return;
             }
 
             bool selected = (gizmoType & GizmoType.Selected) != 0;
             Material material = selected ? SelectedMaterial : DefaultMaterial;
 
-            Matrix4x4 matrix = Matrix4x4.TRS(zone.transform.TransformPoint(zone.GetCenter()), zone.transform.rotation, Vector3.Scale(zone.GetSize(), zone.transform.lossyScale));
-
-            material.SetPass(0);
-
-            Graphics.DrawMeshNow(Mesh, matrix);
+            IReadOnlyList<BoxCollider> colliders = zone.GetColliders();
 
             Handles.color = selected ? Color.red : Color.yellow;
 
-            using (new Handles.DrawingScope(matrix))
+            foreach (BoxCollider collider in colliders)
             {
-                Handles.DrawWireCube(Vector3.zero, Vector3.one);
+                Matrix4x4 matrix = Matrix4x4.TRS(collider.transform.TransformPoint(collider.center),collider.transform.rotation,Vector3.Scale(collider.size, collider.transform.lossyScale));
+
+                material.SetPass(0);
+                Graphics.DrawMeshNow(Mesh, matrix);
+
+                using (new Handles.DrawingScope(matrix))
+                {
+                    Handles.DrawWireCube(Vector3.zero, Vector3.one);
+                }
             }
         }
     }
