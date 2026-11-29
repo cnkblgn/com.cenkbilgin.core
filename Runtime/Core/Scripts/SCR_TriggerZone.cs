@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -88,6 +89,45 @@ namespace Core
         public void SetIsVisited(bool value) => isVisited = value;
 
 #if UNITY_EDITOR
+        [ContextMenu("Reset Transform (Preserve Colliders)")]
+        private void ResetTransform()
+        {
+            BoxCollider[] boxColliders = GetComponents<BoxCollider>();
+
+            Vector3[] worldPositions = new Vector3[boxColliders.Length];
+            Quaternion[] worldRotations = new Quaternion[boxColliders.Length];
+            Vector3[] worldSizes = new Vector3[boxColliders.Length];
+
+            for (int i = 0; i < boxColliders.Length; i++)
+            {
+                BoxCollider collider = boxColliders[i];
+
+                Transform colliderTransform = collider.transform;
+
+                worldPositions[i] = colliderTransform.TransformPoint(collider.center);
+                worldRotations[i] = colliderTransform.rotation;
+                worldSizes[i] = Vector3.Scale(collider.size, colliderTransform.lossyScale);
+            }
+
+            Undo.RecordObjects(new UnityEngine.Object[] { transform }.Concat(boxColliders).ToArray(), "Reset Transform Preserve Colliders");
+
+            transform.SetLocalPositionRotationScale(Vector3.zero, Quaternion.identity, Vector3.one);
+
+            for (int i = 0; i < boxColliders.Length; i++)
+            {
+                BoxCollider collider = boxColliders[i];
+
+                collider.center = transform.InverseTransformPoint(worldPositions[i]);
+
+                Vector3 scale = transform.lossyScale;
+
+                collider.size = new Vector3(worldSizes[i].x / Mathf.Abs(scale.x), worldSizes[i].y / Mathf.Abs(scale.y), worldSizes[i].z / Mathf.Abs(scale.z) );
+
+                EditorUtility.SetDirty(collider);
+            }
+
+            EditorUtility.SetDirty(transform);
+        }
         private void OnValidate()
         {
             colliders = GetComponents<BoxCollider>();
