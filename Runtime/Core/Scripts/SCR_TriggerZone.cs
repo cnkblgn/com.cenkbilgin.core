@@ -22,17 +22,17 @@ namespace Core
         [SerializeField] private bool mergeColliders = false;
 
         [Header("_")]
+        [SerializeField, ReadOnly] private int triggerCount;
         [SerializeField] private UnityEvent onEnter = null;
         [SerializeField] private UnityEvent onExit = null;
 
         private BoxCollider[] colliders;
-        private HashSet<Collider> colliderSet;
         private bool isVisited = false;
 
         private void Awake()
         {
             colliders = GetComponents<BoxCollider>();
-            colliderSet = new(colliders.Length);
+            triggerCount = 0;
 
             for (int i = 0; i < colliders.Length; i++)
             {
@@ -63,12 +63,9 @@ namespace Core
         {
             if (mergeColliders)
             {
-                if (!colliderSet.Add(other))
-                {
-                    return;
-                }
+                triggerCount++;
 
-                if (colliderSet.Count > 1)
+                if (triggerCount > 1)
                 {
                     return;
                 }
@@ -93,12 +90,9 @@ namespace Core
         {
             if (mergeColliders)
             {
-                if (!colliderSet.Remove(other))
-                {
-                    return;
-                }
+                triggerCount--;
 
-                if (colliderSet.Count > 0)
+                if (triggerCount > 1)
                 {
                     return;
                 }
