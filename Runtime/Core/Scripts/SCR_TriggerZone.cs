@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -15,19 +16,23 @@ namespace Core
 
         [Header("_")]
         [SerializeField] private LayerMask collisionMask = 0;
-        [SerializeField] private bool debugMode = false;
+        [SerializeField] private bool debug = false;
         [SerializeField] private bool onlyOnce = false;
+        [Info("Treat multiple colliders as a single trigger! Triggers must not be overlapped!")]
+        [SerializeField] private bool mergeColliders = false;
 
         [Header("_")]
         [SerializeField] private UnityEvent onEnter = null;
         [SerializeField] private UnityEvent onExit = null;
 
         private BoxCollider[] colliders;
+        private HashSet<Collider> colliderSet;
         private bool isVisited = false;
 
         private void Awake()
         {
             colliders = GetComponents<BoxCollider>();
+            colliderSet = new(colliders.Length);
 
             for (int i = 0; i < colliders.Length; i++)
             {
@@ -56,12 +61,22 @@ namespace Core
 
         private void OnTriggerEnter(Collider other)
         {
-            if (onlyOnce)
+            if (mergeColliders)
             {
-                if (isVisited)
+                if (!colliderSet.Add(other))
                 {
                     return;
                 }
+
+                if (colliderSet.Count > 1)
+                {
+                    return;
+                }
+            }
+
+            if (onlyOnce && isVisited)
+            {
+                return;
             }
 
             isVisited = true;
@@ -69,17 +84,30 @@ namespace Core
             onEnter?.Invoke();
             OnStateChanged?.Invoke(new(TriggerState.ENTERED, other));
 
-            if (debugMode)
+            if (debug)
             {
                 Debug.Log("TriggerZoneEnter: " + other.gameObject.name, gameObject);
             }
         }
         private void OnTriggerExit(Collider other)
         {
+            if (mergeColliders)
+            {
+                if (!colliderSet.Remove(other))
+                {
+                    return;
+                }
+
+                if (colliderSet.Count > 0)
+                {
+                    return;
+                }
+            }
+
             onExit?.Invoke();
             OnStateChanged?.Invoke(new(TriggerState.EXITED, other));
 
-            if (debugMode)
+            if (debug)
             {
                 Debug.Log("TriggerZoneExit: " + other.gameObject.name, gameObject);
             }

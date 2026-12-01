@@ -6,9 +6,6 @@ namespace Core.Audio
     public sealed class SetAudioReverb : MonoBehaviour
     {
         [Header("_")]
-        [SerializeField] private bool debug;
-
-        [Header("_")]
         [SerializeField] private float fade = 0;
         [SerializeField] private AudioReverbPreset preset = AudioReverbPreset.Off;
 
@@ -34,30 +31,15 @@ namespace Core.Audio
             reverbZone.gameObject.SetActive(true);
             reverbZone.reverbPreset = preset;
             reverbZone.gameObject.SetActive(false);
-
-            if (debug)
-            {
-                Debug.Log("Reverb zone preset changed to: " + preset);
-            }
         }
 #endif
         public void Revert()
         {
             ManagerAudio.Instance.RevertReverb(fade);
-
-            if (debug)
-            {
-                Debug.Log("Reverb zone reverting to: default");
-            }
         }
         public void Fade()
         {
             ManagerAudio.Instance.SetReverb(reverbZone, fade);
-
-            if (debug)
-            {
-                Debug.Log("Reverb zone fading in to: " + preset);
-            }
         }
     }
 }
