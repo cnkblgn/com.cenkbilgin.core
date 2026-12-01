@@ -9,10 +9,11 @@ namespace Core.UI
     public sealed class UIViewportMesh : MonoBehaviour
     {
         public GameObject Connection => connection;
-        public Vector3 Scale => scale; 
-        public Vector3 Rotation => rotation; 
+        public Vector3 Scale => scale;
+        public Vector3 Rotation => rotation;
         public Vector3 Offset => offset;
         public Transform Parent => parent;
+        public bool ShowOnStart => showOnStart;
 
         [Header("_")]
         [SerializeField, Required] private UIViewportItem prefab;
@@ -137,6 +138,5 @@ namespace Core.UI
                 ManagerUI.Instance.FocusViewport(baseID, isFocused);
             }
         }
-
     }
 }
