@@ -53,7 +53,13 @@ namespace Core
         }
         public void Complete()
         {
-            IsCompleted = true;
+            if (IsCompleted)
+            {
+                return;
+            }
+
+            base.Stop();
+
             onComplete?.Invoke();
         }
         public override void Reset()
