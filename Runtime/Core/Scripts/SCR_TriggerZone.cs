@@ -92,7 +92,7 @@ namespace Core
             {
                 triggerCount--;
 
-                if (triggerCount > 1)
+                if (triggerCount >= 1)
                 {
                     return;
                 }
