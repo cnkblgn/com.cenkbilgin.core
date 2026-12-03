@@ -12,7 +12,9 @@ namespace Core.Editor
 
             float width = Mathf.Max(Screen.width - 60f, 100f);
 
-            return EditorStyles.helpBox.CalcHeight(content, width) + 6f;
+            GUIStyle style = EditorStyles.helpBox;
+
+            return style != null ? style.CalcHeight(content, width) + 6f : 0;
         }
 
         public override void OnGUI(Rect position)
