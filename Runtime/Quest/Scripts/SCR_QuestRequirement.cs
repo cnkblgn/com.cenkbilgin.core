@@ -37,14 +37,10 @@ namespace Core.Quest
 
         public readonly bool IsMatch(EventContext ctx)
         {
-            Debug.Log("ON EVENT! Req Match?: " + ctx.ID.Key + " << Source: " + Source.Index);
-
             if (Event != ctx.ID)
             {
                 return false;
             }
-
-            Debug.Log("ON EVENT! Req Match?: 01" + ctx.ID.Key + " << Source.IsValid: " + (Source.IsValid) + " << Source.Index: " + Source.Index + " << ctx.Index: " + ctx.Source);
 
             if (Source.IsValid && Source.Index != ctx.Source)
             {
@@ -53,14 +49,10 @@ namespace Core.Quest
 
             ActorMask mask = Tags.CreateMask();
 
-            Debug.Log("ON EVENT! Req Match?: 02" + ctx.ID.Key + " << Source.IsValid: " + (Source.IsValid) + " << Source.Index: " + Source.Index + " << ctx.Index: " + ctx.Source);
-
             if (!ctx.Tags.HasAll(mask.Value))
             {
                 return false;
             }
-
-            Debug.Log("ON EVENT! Req Match?: 03" + ctx.ID.Key + " << Source.IsValid: " + (Source.IsValid) + " << Source.Index: " + Source.Index + " << ctx.Index: " + ctx.Source);
 
             return true;
         }

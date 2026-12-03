@@ -110,8 +110,6 @@ namespace Core.Quest
 
             QuestRequirement[] requirements = Definition.Requirements;
 
-            Debug.Log("ON EVENT!");
-
             for (int i = 0; i < requirements.Length; i++)
             {
                 QuestRequirement requirement = requirements[i];
@@ -125,12 +123,7 @@ namespace Core.Quest
 
                 Progress[i] = Math.Min(previous + context.Amount, requirement.Amount);
 
-                Debug.Log("ON EVENT! previous: " + previous + " << context.Amount: " + context.Amount + " << requirement.Amount: " + requirement.Amount);
-
-                if (previous != Progress[i])
-                {
-                    QuestDatabase.NotifyProgress(this);
-                }
+                QuestDatabase.NotifyProgress(this);
             }
         }
     }
