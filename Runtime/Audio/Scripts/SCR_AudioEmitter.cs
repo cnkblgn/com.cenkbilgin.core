@@ -22,7 +22,7 @@ namespace Core.Audio
         public string AudioGroup => thisAudioGroup != null ? thisAudioGroup.name : STRING_NULL;
         public bool IsPlaying => isPlaying;
         public bool IsPaused => isPaused;
-        public bool IsCompleted => thisAudioSource.time >= clipLength - 0.05f;
+        public bool IsCompleted => thisAudioSource.clip != null ? thisAudioSource.time >= clipLength - 0.05f : false;
 
         [Header("_")]
         [SerializeField] private bool useGizmos = false;
