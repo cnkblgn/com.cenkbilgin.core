@@ -122,8 +122,7 @@ namespace Core.Event
 #endif
         }
         public static void Invoke(EventID id, int source, ulong tags, int amount = 1) => Invoke(new EventContext(id, source, tags, amount));
-        public static void Invoke(EventID id, int source, int amount = 1) => Invoke(new EventContext(id, source, amount));
-        public static void Invoke(EventID id, int amount = 1) => Invoke(new EventContext(id, amount));
+        public static void Invoke(EventID id) => Invoke(new EventContext(id, 1));
         public static void Invoke(EventContext @event)
         {
             if (!IsValid(@event.ID))

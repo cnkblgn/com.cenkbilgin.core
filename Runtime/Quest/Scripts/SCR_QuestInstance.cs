@@ -78,6 +78,14 @@ namespace Core.Quest
         }
         internal void Complete()
         {
+            Unsubscribe();
+            IsCompleted = true;
+            isStarted = false;
+            callback = null;
+        }
+
+        private void Unsubscribe()
+        {
             if (callback == null)
             {
                 return;
@@ -96,10 +104,6 @@ namespace Core.Quest
 
                 EventDatabase.Unsubscribe(id, callback);
             }
-
-            IsCompleted = true;
-            isStarted = false;
-            callback = null;
         }
         private void OnEvent(EventContext context)
         {
