@@ -22,6 +22,7 @@ namespace Core.Audio
         public string AudioGroup => thisAudioGroup != null ? thisAudioGroup.name : STRING_NULL;
         public bool IsPlaying => isPlaying;
         public bool IsPaused => isPaused;
+        public bool IsCompleted => thisAudioSource.time >= clipLength - 0.05f;
 
         [Header("_")]
         [SerializeField] private bool useGizmos = false;
@@ -41,6 +42,7 @@ namespace Core.Audio
         private readonly RaycastHit[] occlusionFrontHits = new RaycastHit[(int)OCCLUSION_DEPTH];
         private readonly RaycastHit[] occlusionLeftHits = new RaycastHit[(int)OCCLUSION_DEPTH];
         private readonly RaycastHit[] occlusionRightHits = new RaycastHit[(int)OCCLUSION_DEPTH];
+        private float clipLength = 10;
         private float basePitch = 1;
         private float baseVolume = 1;
         private float distanceToListener = float.MinValue;
@@ -245,6 +247,7 @@ namespace Core.Audio
             thisAudioSource.pitch = pitch * pitchMultiplier;
             thisAudioSource.loop = loop;
 
+            clipLength = thisAudioClip.length;
             baseVolume = volume;
             basePitch = pitch;
 

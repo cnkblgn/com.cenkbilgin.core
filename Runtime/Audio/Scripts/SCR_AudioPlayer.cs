@@ -10,6 +10,7 @@ namespace Core.Audio
     public sealed class AudioPlayer : MonoBehaviour
     {
         public bool IsPlaying => emitter.IsPlaying;
+        public bool IsCompleted => emitter.IsCompleted;
         public bool IsFading => thisCoroutine != null;
 
         [Header("_")]
