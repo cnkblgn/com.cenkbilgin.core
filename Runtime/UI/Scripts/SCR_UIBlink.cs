@@ -36,7 +36,6 @@ namespace Game
                 thisCanvas.alpha = 0f;
             }
         }
-
         private void LateUpdate()
         {
             if (!isStarted || ManagerGame.Instance.GetGameState() != GameState.RESUME)
@@ -87,7 +86,6 @@ namespace Game
             hasTimer = true;
             timer = duration;
         }
-
         public void StartBlink()
         {
             isStarted = true;
@@ -96,7 +94,6 @@ namespace Game
             blinkTimer = 0f;
             thisCanvas.alpha = 0f;
         }
-
         public void StopBlink()
         {
             isStarted = false;

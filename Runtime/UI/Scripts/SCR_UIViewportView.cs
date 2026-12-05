@@ -41,6 +41,12 @@ namespace Core.UI
         public IReadOnlyList<UIViewportEntry> GetViewports() => items;
         public void Add(UIViewportItem prefab, Guid? instanceID)
         {
+            if (thisCamera == null)
+            {
+                Debug.LogWarning("UI Viewport view add failed! camera is missing!?");
+                return;
+            }
+
             if (prefab == null)
             {
                 Debug.LogError("You are trying to add null viewport prefab!");
